@@ -87,7 +87,7 @@ nav a::after{
     bottom: -5px;
     width: 0%;
     height: 2px;
-    background: #fff;
+    background: linear-gradient(90deg, #38bdf8, #06b6d4);
     transition: 0.3s;
 }
 
@@ -96,7 +96,8 @@ nav a:hover::after{
 }
 
 nav a:hover{
-    color: #aaa;
+    color: #38bdf8;
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
 }
 /* =============================
    SECTIONS
@@ -152,17 +153,37 @@ section{
 .btn{
     margin-top:25px;
     padding:12px 35px;
-    border:1px solid #fff;
+    border:2px solid #38bdf8;
     text-decoration:none;
-    color:#fff;
+    color:#38bdf8;
     border-radius:30px;
-    transition:0.3s;
+    transition:all 0.3s ease;
+    position:relative;
+    overflow:hidden;
+    font-weight:600;
+}
+
+.btn::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:#38bdf8;
+    transition:left 0.3s ease;
+    z-index:-1;
+    border-radius:30px;
 }
 
 .btn:hover{
-    background:#fff;
     color:#000;
     transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(56, 189, 248, 0.4);
+}
+
+.btn:hover::before{
+    left:0;
 }
 
 /* =============================
@@ -183,22 +204,55 @@ section{
     border-radius:15px;
     width:260px;
     transition:0.4s ease;
-    border:1px solid #333;
+    border:2px solid transparent;
+    background-clip:padding-box;
+    position:relative;
+    overflow:hidden;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+    background:linear-gradient(135deg, #38bdf8, #06b6d4, #0891b2);
+    border-radius:15px;
+    opacity:0;
+    transition:opacity 0.4s ease;
+    z-index:-1;
 }
 
 .card:hover{
     transform:translateY(-12px);
-    border-color:#fff;
-    box-shadow:0 10px 25px rgba(255,255,255,0.1);
+    border-color:#38bdf8;
+    box-shadow:0 10px 30px rgba(56, 189, 248, 0.3), inset 0 0 20px rgba(56, 189, 248, 0.1);
+}
+
+.card:hover::before{
+    opacity:0.1;
 }
 
 .card h3{
     margin-bottom:15px;
+    transition:0.3s ease;
+    color:#fff;
+}
+
+.card:hover h3{
+    color:#38bdf8;
 }
 
 .card p{
     font-size:14px;
     color:#bbb;
+    transition:0.3s ease;
+    line-height:1.6;
+}
+
+.card:hover p{
+    color:#ccc;
 }
 
 /* =============================
@@ -332,20 +386,34 @@ footer{
 .contact-info p{
     margin:8px 0;
     font-size:15px;
+    transition:all 0.3s ease;
+}
+
+.contact-info p:hover{
+    color:#38bdf8;
+    transform:translateX(5px);
 }
 
 .contact-info i{
     margin-right:10px;
-    color:#ffffff;
+    color:#38bdf8;
+    transition:all 0.3s ease;
+}
+
+.contact-info p:hover i{
+    transform:scale(1.2) rotate(10deg);
 }
 
 .contact-info a{
-    color:#ffffff;
+    color:#38bdf8;
     text-decoration:none;
+    transition:all 0.3s ease;
 }
 
 .contact-info a:hover{
+    color:#06b6d4;
     text-decoration:underline;
+    text-shadow:0 0 10px rgba(56, 189, 248, 0.5);
 }
 /* Education Timeline */
 
@@ -385,4 +453,97 @@ footer{
 .timeline-item p {
     margin-top: 8px;
     line-height: 1.6;
+}
+
+/* =============================
+   ENHANCED ANIMATIONS
+============================= */
+
+@keyframes glow {
+    0%, 100% {
+         box-shadow: 0 0 5px rgba(56, 189, 248, 0.3);
+    }
+    50% {
+         box-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+         opacity: 0;
+         transform: translateY(30px);
+    }
+    to {
+         opacity: 1;
+         transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+         opacity: 0;
+    }
+    to {
+         opacity: 1;
+    }
+}
+
+.card {
+    animation: slideInUp 0.6s ease forwards;
+}
+
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+
+.glass {
+    animation: fadeIn 0.8s ease forwards;
+    opacity: 0;
+}
+
+h2 {
+    position: relative;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+h2::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #38bdf8, #06b6d4, #0891b2);
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+section:hover h2::after {
+    width: 80%;
+}
+
+/* Input Focus Glow */
+input:focus, textarea:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.2), inset 0 0 10px rgba(56, 189, 248, 0.05);
+    background: rgba(1, 50, 67, 0.5);
+}
+
+/* Button Focus State */
+button:focus {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+section h2, section p, .card h3, .card p {
+    -webkit-user-select: text;
+    user-select: text;
 }
